@@ -1,12 +1,12 @@
 /* ==========================================================================
-   Textrofy Text Repeater — Upgraded A-to-Z Pro Engine (v5.0)
-   Brand: Textrofy | Creator: Jeetu Maurya | Support: textrofysupport@gmail.com
+   Textrofy Text Repeater — Zero-Hang Pro Engine (v6.0)
+   Creator: Jeetu Maurya | Support: textrofysupport@gmail.com
    ========================================================================== */
 
 (function () {
   "use strict";
 
-  // ---------- 1. Light / Dark Theme Persistence ----------
+  // ---------- 1. Theme Persistence ----------
   const root = document.documentElement;
   const savedTheme = localStorage.getItem("textrofy_theme") || "light";
   root.setAttribute("data-theme", savedTheme);
@@ -16,7 +16,6 @@
     if (!themeToggleBtn) return;
     const isDark = root.getAttribute("data-theme") === "dark";
     themeToggleBtn.innerHTML = isDark ? "☀️" : "🌙";
-    themeToggleBtn.setAttribute("aria-label", isDark ? "Switch to Light Mode" : "Switch to Dark Mode");
   }
   updateThemeIcon();
 
@@ -26,11 +25,11 @@
       root.setAttribute("data-theme", next);
       localStorage.setItem("textrofy_theme", next);
       updateThemeIcon();
-      showToast(next === "dark" ? "Dark Mode Activated" : "Light Mode Activated");
+      showToast(next === "dark" ? "Dark Mode On" : "Light Mode On");
     });
   }
 
-  // ---------- 2. Toast & Clipboard Utilities ----------
+  // ---------- 2. Toast & Clipboard ----------
   let toastTimer = null;
   window.showToast = function (msg) {
     let toast = document.getElementById("globalToast");
@@ -43,14 +42,11 @@
     toast.textContent = msg;
     toast.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
   };
 
-  window.copyToClipboard = async function (text, label = "Copied to clipboard!") {
-    if (!text) {
-      showToast("Nothing to copy yet!");
-      return;
-    }
+  window.copyToClipboard = async function (text, label = "Copied!") {
+    if (!text) return showToast("Nothing to copy yet!");
     try {
       await navigator.clipboard.writeText(text);
       showToast(label);
@@ -69,15 +65,11 @@
 
   function escapeHtml(str) {
     return String(str).replace(/[&<>"']/g, (m) => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;",
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
     }[m]));
   }
 
-  // ---------- 3. Dock & Tab Navigation ----------
+  // ---------- 3. Dock & Tab Switching ----------
   const dockButtons = document.querySelectorAll("[data-tab-target]");
   const tabPanels = document.querySelectorAll(".tab-panel");
 
@@ -115,7 +107,7 @@
     if (match) switchTab(match);
   }
 
-  // ---------- 4. Unicode Font Engine (Gap-Safe, 20+ Styles) ----------
+  // ---------- 4. Unicode Fonts ----------
   const EXCEPTIONS_DOUBLE = { C: "ℂ", H: "ℍ", N: "ℕ", P: "ℙ", Q: "ℚ", R: "ℝ", Z: "ℤ" };
   const FONT_MAPS = {
     bold: { name: "Math Bold", up: 0x1D400, low: 0x1D41A, num: 0x1D7CE },
@@ -132,33 +124,30 @@
     {
       id: "bubble",
       name: "Bubble Circled",
-      convert: (s) =>
-        [...s].map((c) => {
-          const code = c.charCodeAt(0);
-          if (code >= 65 && code <= 90) return String.fromCodePoint(0x24B6 + (code - 65));
-          if (code >= 97 && code <= 122) return String.fromCodePoint(0x24D0 + (code - 97));
-          if (code >= 49 && code <= 57) return String.fromCodePoint(0x2460 + (code - 49));
-          if (code === 48) return "⓪";
-          return c;
-        }).join(""),
+      convert: (s) => [...s].map((c) => {
+        const code = c.charCodeAt(0);
+        if (code >= 65 && code <= 90) return String.fromCodePoint(0x24B6 + (code - 65));
+        if (code >= 97 && code <= 122) return String.fromCodePoint(0x24D0 + (code - 97));
+        if (code >= 49 && code <= 57) return String.fromCodePoint(0x2460 + (code - 49));
+        if (code === 48) return "⓪";
+        return c;
+      }).join(""),
     },
     {
       id: "darkBubble",
       name: "Dark Circle Badges",
-      convert: (s) =>
-        [...s].map((c) => {
-          const code = c.toUpperCase().charCodeAt(0);
-          return code >= 65 && code <= 90 ? String.fromCodePoint(0x1F150 + (code - 65)) : c;
-        }).join(""),
+      convert: (s) => [...s].map((c) => {
+        const code = c.toUpperCase().charCodeAt(0);
+        return code >= 65 && code <= 90 ? String.fromCodePoint(0x1F150 + (code - 65)) : c;
+      }).join(""),
     },
     {
       id: "squares",
       name: "Squared Blocks",
-      convert: (s) =>
-        [...s].map((c) => {
-          const code = c.toUpperCase().charCodeAt(0);
-          return code >= 65 && code <= 90 ? String.fromCodePoint(0x1F130 + (code - 65)) : c;
-        }).join(""),
+      convert: (s) => [...s].map((c) => {
+        const code = c.toUpperCase().charCodeAt(0);
+        return code >= 65 && code <= 90 ? String.fromCodePoint(0x1F130 + (code - 65)) : c;
+      }).join(""),
     },
     {
       id: "smallCaps",
@@ -179,20 +168,18 @@
     {
       id: "wide",
       name: "Vaporwave Fullwidth",
-      convert: (s) =>
-        [...s].map((c) => {
-          const code = c.charCodeAt(0);
-          if (code >= 33 && code <= 126) return String.fromCodePoint(code + 0xFEE0);
-          if (code === 32) return "　";
-          return c;
-        }).join(""),
+      convert: (s) => [...s].map((c) => {
+        const code = c.charCodeAt(0);
+        if (code >= 33 && code <= 126) return String.fromCodePoint(code + 0xFEE0);
+        if (code === 32) return "　";
+        return c;
+      }).join(""),
     },
     { id: "sparkleDecor", name: "Royal Sparkle Frame", convert: (s) => `✨ ★彡[ ${s} ]彡★ ✨` },
     { id: "crownDecor", name: "King / Crown Bio", convert: (s) => `♛ ꧁༒☬ ${s} ☬༒꧂ ♛` },
     { id: "wingDecor", name: "Winged Gamer Tag", convert: (s) => `꧁༺ ${s} ༻꧂` },
     { id: "slashStrike", name: "S̶t̶r̶i̶k̶e̶t̶h̶r̶o̶u̶g̶h̶", convert: (s) => [...s].map((c) => (c === " " ? " " : c + "\u0336")).join("") },
     { id: "underline", name: "U̲n̲d̲e̲r̲l̲i̲n̲e̲d̲", convert: (s) => [...s].map((c) => (c === " " ? " " : c + "\u0332")).join("") },
-    { id: "dotted", name: "Dotted Style", convert: (s) => [...s].map((c) => (c === " " ? " " : c + "\u0307")).join("") },
   ];
 
   function convertToUnicodeFont(text, key) {
@@ -211,10 +198,11 @@
     }).join("");
   }
 
-  // ---------- 5. Pro Text Repeater Engine ----------
+  // ---------- 5. Zero-Hang Pro Text Repeater Engine ----------
   const inputText = document.getElementById("repInputText");
   const mixerText = document.getElementById("repMixerText");
   const repeatCount = document.getElementById("repCount");
+  const chkNewLineSimple = document.getElementById("chkNewLineSimple");
   const sepSelect = document.getElementById("repSeparator");
   const customSepWrap = document.getElementById("customSepWrap");
   const customSepInput = document.getElementById("repCustomSep");
@@ -225,9 +213,9 @@
   const chkReverseEach = document.getElementById("chkReverseEach");
   const chkShuffleWords = document.getElementById("chkShuffleWords");
   const chkTrimInput = document.getElementById("chkTrimInput");
-  const chkAutoUpdate = document.getElementById("chkAutoUpdate");
   const chkRandomMix = document.getElementById("chkRandomMix");
   const outputBox = document.getElementById("repOutput");
+  const previewNotice = document.getElementById("previewNotice");
 
   const statChars = document.getElementById("statChars");
   const statWords = document.getElementById("statWords");
@@ -238,11 +226,25 @@
   const chunkBtnsWrap = document.getElementById("waChunkBtns");
 
   const EMOJI_CYCLE = ["🔥", "✨", "❤️", "🎉", "⚡", "🌟", "🚀", "💎", "🥳", "🌈"];
+  let fullOutputString = "";
 
-  if (sepSelect && customSepWrap) {
+  // Sync simple "Add New Line" toggle with Separator dropdown
+  if (chkNewLineSimple && sepSelect) {
+    chkNewLineSimple.addEventListener("change", () => {
+      sepSelect.value = chkNewLineSimple.checked ? "newline" : "space";
+      generateRepeatedText(false);
+    });
     sepSelect.addEventListener("change", () => {
-      customSepWrap.style.display = sepSelect.value === "custom" ? "block" : "none";
-      if (chkAutoUpdate && chkAutoUpdate.checked) generateRepeatedText(false);
+      if (customSepWrap) customSepWrap.style.display = sepSelect.value === "custom" ? "block" : "none";
+      chkNewLineSimple.checked = sepSelect.value === "newline";
+      generateRepeatedText(false);
+    });
+  }
+
+  if (outputBox) {
+    outputBox.addEventListener("input", () => {
+      fullOutputString = outputBox.value;
+      updateStats(fullOutputString);
     });
   }
 
@@ -290,7 +292,6 @@
       case "paren": return `${n}) `;
       case "bracket": return `[${n}] `;
       case "pad": return `${String(n).padStart(2, "0")}. `;
-      case "pad3": return `${String(n).padStart(3, "0")}. `;
       case "arrow": return `${n} ➜ `;
       case "roman": return `${toRoman(n)}. `;
       case "hash": return `#${n} `;
@@ -328,25 +329,26 @@
   function updateStats(text) {
     if (!statChars) return;
     statChars.textContent = text.length.toLocaleString();
-    const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+    const words = text.length > 350000
+      ? Math.round(text.length / 6)
+      : (text.trim() ? text.trim().split(/\s+/).length : 0);
     statWords.textContent = words.toLocaleString();
-    const lines = text ? text.split(/\r\n|\r|\n/).length : 0;
+    const lines = text ? (text.match(/\n/g) || []).length + 1 : 0;
     statLines.textContent = lines.toLocaleString();
     const bytes = new Blob([text]).size;
     statBytes.textContent =
       bytes > 1048576 ? `${(bytes / 1048576).toFixed(2)} MB` :
       bytes > 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${bytes} B`;
 
-    // Dynamic WhatsApp 60K Chunk Splitter
     if (chunkBar && chunkInfo && chunkBtnsWrap) {
       if (text.length > 60000) {
         const parts = Math.ceil(text.length / 60000);
         chunkBar.style.display = "flex";
-        chunkInfo.textContent = `Large Output (${text.length.toLocaleString()} chars) — Split into ${parts} WhatsApp-safe parts:`;
+        chunkInfo.textContent = `Large Output (${text.length.toLocaleString()} chars) — WhatsApp-safe parts:`;
         const maxButtons = Math.min(parts, 6);
         let btnsHtml = "";
         for (let p = 0; p < maxButtons; p++) {
-          btnsHtml += `<button type="button" class="btn-3d btn-3d-cyan btn-3d-sm" onclick="copyChunkPart(${p})">Part ${p + 1}</button>`;
+          btnsHtml += `<button type="button" class="btn-3d btn-3d-gold btn-3d-sm" onclick="copyChunkPart(${p})">Part ${p + 1}</button>`;
         }
         chunkBtnsWrap.innerHTML = btnsHtml;
       } else {
@@ -356,11 +358,11 @@
   }
 
   window.copyChunkPart = function (partIndex) {
-    if (!outputBox || !outputBox.value) return;
+    if (!fullOutputString) return;
     const size = 60000;
-    const chunk = outputBox.value.slice(partIndex * size, (partIndex + 1) * size);
+    const chunk = fullOutputString.slice(partIndex * size, (partIndex + 1) * size);
     if (!chunk) return showToast("No text in this part!");
-    copyToClipboard(chunk, `Copied Part ${partIndex + 1} (60K WhatsApp-safe limit)!`);
+    copyToClipboard(chunk, `Copied Part ${partIndex + 1}!`);
   };
 
   window.insertVarToken = function (token) {
@@ -369,7 +371,7 @@
     const val = inputText.value;
     inputText.value = val.slice(0, start) + token + val.slice(start);
     inputText.focus();
-    if (chkAutoUpdate && chkAutoUpdate.checked) generateRepeatedText(false);
+    generateRepeatedText(false);
   };
 
   window.generateRepeatedText = function (saveHistory = true) {
@@ -382,9 +384,11 @@
     }
 
     if (!rawA) {
+      fullOutputString = "";
       outputBox.value = "";
+      if (previewNotice) previewNotice.style.display = "none";
       updateStats("");
-      if (saveHistory) showToast("Please enter text first!");
+      if (saveHistory) showToast("Please type some text first!");
       return;
     }
 
@@ -393,7 +397,7 @@
     if (count > 50000) {
       count = 50000;
       repeatCount.value = 50000;
-      showToast("Max limit capped at 50,000 repeats for browser smoothness!");
+      showToast("Max capped at 50,000 repeats!");
     }
 
     const sep = getSeparatorValue();
@@ -413,9 +417,7 @@
     const chunks = new Array(count);
     for (let i = 0; i < count; i++) {
       let useB = false;
-      if (hasMixer) {
-        useB = randMix ? Math.random() < 0.5 : i % 2 === 1;
-      }
+      if (hasMixer) useB = randMix ? Math.random() < 0.5 : i % 2 === 1;
       let item = useB ? rawB : rawA;
       item = replaceDynamicTokens(item, i, nowDateStr, nowTimeStr);
       if (shufWords) item = shuffleStringWords(item);
@@ -425,9 +427,18 @@
       chunks[i] = `${numPrefix}${prefix}${item}${suffix}`;
     }
 
-    const finalResult = chunks.join(sep);
-    outputBox.value = finalResult;
-    updateStats(finalResult);
+    fullOutputString = chunks.join(sep);
+
+    // Zero-Hang Preview Protection: keep DOM light if text > 30,000 chars
+    if (fullOutputString.length > 30000) {
+      outputBox.value = fullOutputString.slice(0, 30000) + "\n\n... [Preview trimmed for smooth speed — Copy & Save include 100% of all " + count.toLocaleString() + " repeats!]";
+      if (previewNotice) previewNotice.style.display = "block";
+    } else {
+      outputBox.value = fullOutputString;
+      if (previewNotice) previewNotice.style.display = "none";
+    }
+
+    updateStats(fullOutputString);
 
     if (saveHistory) {
       saveToHistory(rawA, count);
@@ -435,12 +446,12 @@
     }
   };
 
+  // Auto-generate smoothly on input if count <= 2000
   [inputText, mixerText, repeatCount, prefixInput, suffixInput, customSepInput, transformSelect, numberingSelect, chkReverseEach, chkShuffleWords, chkTrimInput, chkRandomMix].forEach((el) => {
     if (!el) return;
     const handler = () => {
-      if (!chkAutoUpdate || !chkAutoUpdate.checked) return;
       const c = parseInt(repeatCount?.value || "1", 10);
-      if (c <= 2500) generateRepeatedText(false);
+      if (c <= 2000) generateRepeatedText(false);
     };
     el.addEventListener("input", handler);
     el.addEventListener("change", handler);
@@ -470,70 +481,58 @@
   const btnDownloadCsv = document.getElementById("btnDownloadCsv");
   const btnShareWA = document.getElementById("btnShareWA");
   const btnShareTG = document.getElementById("btnShareTG");
-  const btnShareNative = document.getElementById("btnShareNative");
   const btnClearAll = document.getElementById("btnClearAll");
 
   if (btnGenerate) btnGenerate.addEventListener("click", () => generateRepeatedText(true));
-  if (btnCopyOut) btnCopyOut.addEventListener("click", () => copyToClipboard(outputBox.value, "Repeated text copied!"));
+  if (btnCopyOut) btnCopyOut.addEventListener("click", () => copyToClipboard(fullOutputString, "Repeated text copied!"));
   if (btnClearAll) {
     btnClearAll.addEventListener("click", () => {
       inputText.value = "";
       if (mixerText) mixerText.value = "";
+      fullOutputString = "";
       outputBox.value = "";
+      if (previewNotice) previewNotice.style.display = "none";
       updateStats("");
       showToast("Cleared!");
     });
   }
   if (btnDownloadTxt) {
     btnDownloadTxt.addEventListener("click", () => {
-      if (!outputBox.value) return showToast("Generate text first!");
-      const blob = new Blob([outputBox.value], { type: "text/plain;charset=utf-8" });
+      if (!fullOutputString) return showToast("Generate text first!");
+      const blob = new Blob([fullOutputString], { type: "text/plain;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
       a.download = `textrofy-repeater-${Date.now()}.txt`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast("Saved as .TXT file!");
+      showToast("Saved .TXT file!");
     });
   }
   if (btnDownloadCsv) {
     btnDownloadCsv.addEventListener("click", () => {
-      if (!outputBox.value) return showToast("Generate text first!");
-      const rows = outputBox.value.split(/\r?\n/).map((line, i) => `${i + 1},"${line.replace(/"/g, '""')}"`);
-      const csv = "Index,Text\n" + rows.join("\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      if (!fullOutputString) return showToast("Generate text first!");
+      const rows = fullOutputString.split(/\r?\n/).map((line, i) => `${i + 1},"${line.replace(/"/g, '""')}"`);
+      const blob = new Blob(["Index,Text\n" + rows.join("\n")], { type: "text/csv;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
       a.download = `textrofy-repeater-${Date.now()}.csv`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast("Saved as .CSV file!");
+      showToast("Saved .CSV file!");
     });
   }
   if (btnShareWA) {
     btnShareWA.addEventListener("click", () => {
-      if (!outputBox.value) return showToast("Generate text first!");
-      window.open(`https://wa.me/?text=${encodeURIComponent(outputBox.value.slice(0, 4000))}`, "_blank", "noopener");
+      if (!fullOutputString) return showToast("Generate text first!");
+      window.open(`https://wa.me/?text=${encodeURIComponent(fullOutputString.slice(0, 4000))}`, "_blank", "noopener");
     });
   }
   if (btnShareTG) {
     btnShareTG.addEventListener("click", () => {
-      if (!outputBox.value) return showToast("Generate text first!");
-      window.open(`https://t.me/share/url?url=https://text-repeater.textrofy.online&text=${encodeURIComponent(outputBox.value.slice(0, 3500))}`, "_blank", "noopener");
-    });
-  }
-  if (btnShareNative) {
-    btnShareNative.addEventListener("click", async () => {
-      if (!outputBox.value) return showToast("Generate text first!");
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: "Textrofy Repeated Text", text: outputBox.value.slice(0, 4000) });
-        } catch {}
-      } else {
-        copyToClipboard(outputBox.value, "Copied for sharing!");
-      }
+      if (!fullOutputString) return showToast("Generate text first!");
+      window.open(`https://t.me/share/url?url=https://text-repeater.textrofy.online&text=${encodeURIComponent(fullOutputString.slice(0, 3500))}`, "_blank", "noopener");
     });
   }
 
@@ -543,7 +542,7 @@
     const key = "textrofy_history";
     const items = JSON.parse(localStorage.getItem(key) || "[]");
     const entry = {
-      text: text.slice(0, 55),
+      text: text.slice(0, 50),
       full: text,
       count,
       time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
@@ -558,14 +557,14 @@
     if (!historyList) return;
     const items = JSON.parse(localStorage.getItem("textrofy_history") || "[]");
     if (!items.length) {
-      historyList.innerHTML = `<p style="color:var(--text-muted);font-size:0.84rem;">No recent history yet. Click Repeat Text Now to save quick presets.</p>`;
+      historyList.innerHTML = `<p style="color:var(--text-muted);font-size:0.83rem;">No recent history yet.</p>`;
       return;
     }
     historyList.innerHTML = items.map((item, idx) => `
       <div class="history-item">
         <div>
-          <strong>${escapeHtml(item.text)}${item.full.length > 55 ? "..." : ""}</strong>
-          <div style="font-size:0.74rem;color:var(--text-muted);">${item.count.toLocaleString()}x • ${item.time}</div>
+          <strong>${escapeHtml(item.text)}${item.full.length > 50 ? "..." : ""}</strong>
+          <div style="font-size:0.73rem;color:var(--text-muted);">${item.count.toLocaleString()}x • ${item.time}</div>
         </div>
         <button class="btn-3d btn-3d-soft btn-3d-sm" onclick="loadHistoryItem(${idx})">Load</button>
       </div>`).join("");
@@ -577,7 +576,7 @@
     inputText.value = items[idx].full;
     repeatCount.value = items[idx].count;
     generateRepeatedText(false);
-    showToast("Loaded from history!");
+    showToast("Loaded!");
   };
   renderHistory();
 
@@ -589,12 +588,8 @@
     if (!fancyInput || !fancyResults) return;
     const text = fancyInput.value || "Textrofy Style";
     const items = [];
-    Object.entries(FONT_MAPS).forEach(([key, cfg]) => {
-      items.push({ name: cfg.name, value: convertToUnicodeFont(text, key) });
-    });
-    CUSTOM_FONTS.forEach((f) => {
-      items.push({ name: f.name, value: f.convert(text) });
-    });
+    Object.entries(FONT_MAPS).forEach(([key, cfg]) => items.push({ name: cfg.name, value: convertToUnicodeFont(text, key) }));
+    CUSTOM_FONTS.forEach((f) => items.push({ name: f.name, value: f.convert(text) }));
 
     fancyResults.innerHTML = items.map((item, i) => `
       <div class="font-result-item">
@@ -603,15 +598,15 @@
           <div class="font-result-text" id="fancyOut_${i}">${escapeHtml(item.value)}</div>
         </div>
         <div style="display:flex;gap:6px;flex-shrink:0;">
-          <button class="btn-3d btn-3d-soft btn-3d-sm" onclick="sendFancyToRepeater(${i})" title="Send to Text Repeater">🔁</button>
-          <button class="btn-3d btn-3d-primary btn-3d-sm" onclick="copyFancyItem(${i})">Copy</button>
+          <button class="btn-3d btn-3d-soft btn-3d-sm" onclick="sendFancyToRepeater(${i})" title="Repeat this">🔁</button>
+          <button class="btn-3d btn-3d-gold btn-3d-sm" onclick="copyFancyItem(${i})">Copy</button>
         </div>
       </div>`).join("");
   }
 
   window.copyFancyItem = function (i) {
     const el = document.getElementById(`fancyOut_${i}`);
-    if (el) copyToClipboard(el.textContent, "Stylish font copied!");
+    if (el) copyToClipboard(el.textContent, "Font copied!");
   };
 
   window.sendFancyToRepeater = function (i) {
@@ -620,7 +615,7 @@
       inputText.value = el.textContent;
       switchTab("tab-repeater");
       generateRepeatedText(false);
-      showToast("Sent to Text Repeater!");
+      showToast("Sent to Repeater!");
     }
   };
 
@@ -629,7 +624,7 @@
     renderFancyFonts();
   }
 
-  // ---------- 8. Blank Text, Emoji Art, Zalgo, Cleaner & Analyzer ----------
+  // ---------- 8. Pro Tools Tab (Blank Text, Emoji Art, Zalgo, Cleaner) ----------
   const blankCountInput = document.getElementById("blankCount");
   const blankModeSelect = document.getElementById("blankMode");
   const btnGenBlank = document.getElementById("btnGenBlank");
@@ -642,7 +637,7 @@
       const sep = blankModeSelect.value === "newline" ? "\n" : "";
       const result = Array(count).fill(char).join(sep);
       blankOutput.value = result;
-      copyToClipboard(result, `${count} Invisible characters copied!`);
+      copyToClipboard(result, `${count} Blank characters copied!`);
     });
   }
 
@@ -697,11 +692,10 @@
         for (let i = 0; i < level; i++) out += pick(ZALGO_UP) + pick(ZALGO_MID) + pick(ZALGO_DOWN);
         return out;
       }).join("");
-      showToast("Zalgo glitch text generated!");
+      showToast("Glitch text generated!");
     });
   }
 
-  // Text Cleaner, Sorter & Find/Replace
   const cleanerBox = document.getElementById("cleanerTextBox");
   const cleanerStats = document.getElementById("cleanerStats");
   const findWordInput = document.getElementById("findWordInput");
@@ -710,13 +704,10 @@
   function updateCleanerStats() {
     if (!cleanerBox || !cleanerStats) return;
     const val = cleanerBox.value;
-    const charsNoSpace = val.replace(/\s/g, "").length;
     const words = val.trim() ? val.trim().split(/\s+/).length : 0;
-    const sentences = val.trim() ? val.split(/[.!?]+/).filter((s) => s.trim()).length : 0;
-    const readMin = Math.max(1, Math.ceil(words / 200));
-    cleanerStats.textContent = `Words: ${words} • No-Space Chars: ${charsNoSpace} • Sentences: ${sentences} • ~${words ? readMin : 0} min read`;
+    const charsNoSpace = val.replace(/\s/g, "").length;
+    cleanerStats.textContent = `Words: ${words} • Characters (no spaces): ${charsNoSpace}`;
   }
-
   if (cleanerBox) {
     cleanerBox.addEventListener("input", updateCleanerStats);
     updateCleanerStats();
@@ -725,36 +716,24 @@
   window.runTextCleaner = function (action) {
     if (!cleanerBox || !cleanerBox.value) return showToast("Paste some text first!");
     let val = cleanerBox.value;
-    if (action === "dedupe") {
-      val = [...new Set(val.split(/\r?\n/))].join("\n");
-      showToast("Duplicate lines removed!");
-    } else if (action === "empty") {
-      val = val.split(/\r?\n/).filter((l) => l.trim().length > 0).join("\n");
-      showToast("Empty lines removed!");
-    } else if (action === "spaces") {
-      val = val.replace(/[ \t]+/g, " ").trim();
-      showToast("Extra spaces trimmed!");
-    } else if (action === "sortaz") {
-      val = val.split(/\r?\n/).sort((a, b) => a.localeCompare(b)).join("\n");
-      showToast("Sorted A → Z!");
-    } else if (action === "sortza") {
-      val = val.split(/\r?\n/).sort((a, b) => b.localeCompare(a)).join("\n");
-      showToast("Sorted Z → A!");
-    } else if (action === "revlines") {
-      val = val.split(/\r?\n/).reverse().join("\n");
-      showToast("Line order reversed!");
-    } else if (action === "replace") {
-      const findStr = findWordInput ? findWordInput.value : "";
-      const repStr = replaceWordInput ? replaceWordInput.value : "";
-      if (!findStr) return showToast("Enter text to find!");
-      val = val.split(findStr).join(repStr);
+    if (action === "dedupe") { val = [...new Set(val.split(/\r?\n/))].join("\n"); showToast("Duplicates removed!"); }
+    else if (action === "empty") { val = val.split(/\r?\n/).filter((l) => l.trim().length > 0).join("\n"); showToast("Empty lines removed!"); }
+    else if (action === "spaces") { val = val.replace(/[ \t]+/g, " ").trim(); showToast("Extra spaces trimmed!"); }
+    else if (action === "sortaz") { val = val.split(/\r?\n/).sort((a, b) => a.localeCompare(b)).join("\n"); showToast("Sorted A → Z!"); }
+    else if (action === "sortza") { val = val.split(/\r?\n/).sort((a, b) => b.localeCompare(a)).join("\n"); showToast("Sorted Z → A!"); }
+    else if (action === "revlines") { val = val.split(/\r?\n/).reverse().join("\n"); showToast("Lines reversed!"); }
+    else if (action === "replace") {
+      const f = findWordInput ? findWordInput.value : "";
+      const r = replaceWordInput ? replaceWordInput.value : "";
+      if (!f) return showToast("Enter text to find!");
+      val = val.split(f).join(r);
       showToast("Replaced all matches!");
     }
     cleanerBox.value = val;
     updateCleanerStats();
   };
 
-  // ---------- 9. Contact Form -> Direct Email App (mailto:) ----------
+  // ---------- 9. Contact Form -> Direct Email App ----------
   const contactForm = document.getElementById("textrofyContactForm");
   const subjectSelect = document.getElementById("contactSubjectSelect");
   const customSubjectWrap = document.getElementById("customSubjectWrap");
@@ -774,33 +753,24 @@
       const selectedSub = subjectSelect.value;
       const customSub = customSubjectInput ? customSubjectInput.value.trim() : "";
       const message = document.getElementById("contactMessage").value.trim();
+      if (!name || !message) return showToast("Please enter name and message!");
 
-      if (!name || !message) {
-        showToast("Please enter your name and message!");
-        return;
-      }
-
-      const finalSubject =
-        selectedSub === "Custom"
-          ? customSub || "Support Inquiry - Textrofy Text Repeater"
-          : `${selectedSub} - Textrofy Text Repeater`;
+      const finalSubject = selectedSub === "Custom"
+        ? customSub || "Support Inquiry - Textrofy Text Repeater"
+        : `${selectedSub} - Textrofy Text Repeater`;
 
       const bodyLines = [
-        `Hello Jeetu Maurya (Textrofy Support),`,
-        ``,
+        `Hello Jeetu Maurya (Textrofy Support),`, ``,
         `Sender Name: ${name}`,
         `Sender Email: ${userEmail || "Not provided"}`,
-        `Selected Topic: ${finalSubject}`,
+        `Topic: ${finalSubject}`,
         `----------------------------------------`,
-        `Message:`,
-        message,
+        `Message:`, message,
         `----------------------------------------`,
         `Sent via: ${window.location.href}`,
       ];
-
-      const mailtoUrl = `mailto:textrofysupport@gmail.com?subject=${encodeURIComponent(finalSubject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
       showToast("Opening your Email app...");
-      window.location.href = mailtoUrl;
+      window.location.href = `mailto:textrofysupport@gmail.com?subject=${encodeURIComponent(finalSubject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
     });
   }
 })();
