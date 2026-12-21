@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Textrofy Text Repeater — Pro 3D Text Multiplier, Stylish Fonts & Text Lab</title>
+  <meta name="description" content="Textrofy Text Repeater by Jeetu Maurya lets you repeat text up to 50,000 times with {n}/{emoji}/{date} smart tags, dual-text random mixer, 20+ Unicode fonts, blank messages, emoji art, CSV/TXT export & text cleaner." />
+  <meta name="keywords" content="Textrofy, Textrofy Text Repeater, text repeater online, repeat text 1000 times, WhatsApp text repeater, stylish Unicode font generator, invisible blank text, emoji repeater, Jeetu Maurya" />
+  <meta name="author" content="Jeetu Maurya - Textrofy" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://text-repeater.textrofy.online/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Textrofy Text Repeater" />
+  <meta property="og:title" content="Textrofy Text Repeater — Next-Gen 3D Text Multiplier & Font Studio" />
+  <meta property="og:description" content="Repeat messages up to 50,000x with smart {n}/{emoji} tags, dual-text mixer, 20+ stylish fonts, blank messages & WhatsApp 60K splitter." />
+  <meta property="og:url" content="https://text-repeater.textrofy.online/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Textrofy Text Repeater" />
+  <meta name="twitter:description" content="Free 3D text repeater, stylish Unicode fonts, blank invisible messages, and text cleaner suite." />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#4F46E5" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Textrofy Text Repeater",
+        "url": "https://text-repeater.textrofy.online/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "creator": { "@type": "Person", "name": "Jeetu Maurya" },
+        "publisher": { "@type": "Organization", "name": "Textrofy", "email": "textrofysupport@gmail.com" },
+        "description": "Professional 3D text repeater with smart numbering variables, dual text mixer, 20+ Unicode fonts, blank invisible text, emoji pattern builder, CSV/TXT export, and text cleaner."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What makes Textrofy Text Repeater better than regular text repeaters?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Textrofy supports up to 50,000 repeats, dynamic variables like {n}, {N}, {az}, {emoji}, {date}, and {time}, dual-text alternating/random mixer, WhatsApp 60K chunk splitting, 20+ Unicode fonts, invisible messages, emoji shapes, TXT/CSV export, and line cleaners."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Textrofy Text Repeater save or read my messages?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every tool runs 100% locally inside your browser via JavaScript. Nothing is uploaded to any server."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I send an empty or blank message on WhatsApp?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open the Lab tab in Textrofy, select your invisible character count, click Generate & Copy Blank Text, and paste it directly into WhatsApp, Instagram, or Telegram."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Top 3D Curved Header -->
+  <header class="top-header-wrap">
+    <div class="header-inner">
+      <a href="/" class="brand-cluster">
+        <div class="ring-badge">
+          <div class="ring-badge-inner">
+            <img src="/favicon.svg" alt="Textrofy Logo" width="44" height="44" />
+          </div>
+        </div>
+        <div class="brand-text-col">
+          <span class="brand-title">Textrofy</span>
+          <span class="brand-sub">PRO TEXT REPEATER</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <button class="header-pill-btn active-badge" onclick="switchTab('tab-repeater')" title="Text Repeater Home">T</button>
+        <button class="header-pill-btn" onclick="switchTab('tab-fancy')" title="Stylish Unicode Fonts">✨</button>
+        <button class="header-pill-btn" id="themeToggleBtn" title="Toggle Dark/Light Mode">🌙</button>
+        <a href="/guide.html" class="header-pill-btn" title="Complete User Guide">📖</a>
+        <button class="header-pill-btn" onclick="switchTab('tab-contact')" title="Contact Support">✉️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Top Brand Pill Banner -->
+    <div class="promo-pill-banner">
+      <div class="promo-left">
+        <div class="ring-badge ring-badge-cyan" style="width:42px;height:42px;">
+          <div class="ring-badge-inner" style="font-size:1.15rem;">⚡</div>
+        </div>
+        <div>
+          <strong style="font-size:0.94rem;">Textrofy Text Repeater — Next-Gen 3D Text Suite</strong>
+          <div style="font-size:0.8rem;color:var(--text-secondary);">50,000x Multiplier • {n}/{emoji}/{date} Tags • 20+ Fonts • Blank Text • CSV/TXT</div>
+        </div>
+      </div>
+      <span class="promo-tag">By Jeetu Maurya</span>
+    </div>
+
+    <!-- ================= TAB 1: PRO TEXT REPEATER ================= -->
+    <section id="tab-repeater" class="tab-panel active">
+      <div class="hero-intro">
+        <div>
+          <h1><span>Textrofy</span> Text Repeater</h1>
+          <p class="hero-subtitle">Repeat words, emojis, or structured templates up to 50,000 times with smart variables, dual-text mixing, Unicode fonts, and instant WhatsApp chunking.</p>
+        </div>
+        <button class="btn-3d btn-3d-primary hero-float-icon" onclick="document.getElementById('repInputText').focus()">
+          <span>+</span> New Repeat
+        </button>
+      </div>
+
+      <!-- Live 3D Dashboard Stats -->
+      <div class="grid-4" style="margin-bottom:20px;">
+        <div class="stat-tile">
+          <div class="stat-icon-box" style="background:linear-gradient(135deg,#4F46E5,#6366F1);">Aa</div>
+          <div class="stat-num" id="statChars">0</div>
+          <div class="stat-label">Characters</div>
+        </div>
+        <div class="stat-tile cyan">
+          <div class="stat-icon-box" style="background:linear-gradient(135deg,#06B6D4,#0EA5E9);">W</div>
+          <div class="stat-num" id="statWords">0</div>
+          <div class="stat-label">Total Words</div>
+        </div>
+        <div class="stat-tile emerald">
+          <div class="stat-icon-box" style="background:linear-gradient(135deg,#10B981,#059669);">☰</div>
+          <div class="stat-num" id="statLines">0</div>
+          <div class="stat-label">Total Lines</div>
+        </div>
+        <div class="stat-tile coral">
+          <div class="stat-icon-box" style="background:linear-gradient(135deg,#F43F5E,#FB7185);">KB</div>
+          <div class="stat-num" id="statBytes">0 B</div>
+          <div class="stat-label">Output Size</div>
+        </div>
+      </div>
+
+      <!-- Main Repeater Workspace -->
+      <div class="grid-2">
+        <!-- Input & Controls -->
+        <div class="card-3d accent-indigo">
+          <span class="status-pill-top">Step 1 • Configure & Style</span>
+
+          <div class="field-group">
+            <label class="field-label" for="repInputText">
+              <span>Primary Text / Emoji</span>
+              <button type="button" class="chip-btn" id="btnClearAll">Clear All</button>
+            </label>
+            <textarea id="repInputText" class="textarea-3d" placeholder="Type anything... e.g., Happy Birthday! 🎉 or Goal #{n}: Stay strong! {emoji}"></textarea>
+            <div class="chip-row">
+              <button type="button" class="chip-btn" data-sample-text="Happy Birthday! 🎂🎉">🎂 Birthday</button>
+              <button type="button" class="chip-btn" data-sample-text="Sorry! Please forgive me 🥺🙏">🙏 Sorry</button>
+              <button type="button" class="chip-btn" data-sample-text="Good Morning! ☀️✨">☀️ Morning</button>
+              <button type="button" class="chip-btn" data-sample-text="Day {n}: Stay Focused {emoji}">🚀 Dynamic {n}</button>
+            </div>
+          </div>
+
+          <!-- Smart Variable Tags Bar -->
+          <div class="var-bar">
+            <strong>Smart Variables (Tap to Insert):</strong>
+            <div class="chip-row" style="margin-top:6px;">
+              <button type="button" class="chip-btn" onclick="insertVarToken(' {n}')">{n} Count</button>
+              <button type="button" class="chip-btn" onclick="insertVarToken(' {N}')">{N} 01,02</button>
+              <button type="button" class="chip-btn" onclick="insertVarToken(' {az}')">{az} A-Z</button>
+              <button type="button" class="chip-btn" onclick="insertVarToken(' {emoji}')">{emoji} Cycle</button>
+              <button type="button" class="chip-btn" onclick="insertVarToken(' {date}')">{date}</button>
+              <button type="button" class="chip-btn" onclick="insertVarToken(' {time}')">{time}</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="repMixerText">
+              <span>Alternating Text B (Optional Dual Mixer)</span>
+              <span style="font-size:0.72rem;color:var(--text-muted);">A, B, A, B...</span>
+            </label>
+            <input type="text" id="repMixerText" class="input-3d" placeholder="Optional: second text to alternate or mix randomly..." />
+          </div>
+
+          <div class="grid-2" style="gap:12px;">
+            <div class="field-group">
+              <label class="field-label" for="repCount">Repeat Count (Max 50K)</label>
+              <input type="number" id="repCount" class="input-3d" value="25" min="1" max="50000" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="repSeparator">Separator</label>
+              <select id="repSeparator" class="select-3d">
+                <option value="newline">New Line (↵)</option>
+                <option value="doubleline">Double Blank Line</option>
+                <option value="space">Single Space ( )</option>
+                <option value="comma">Comma (, )</option>
+                <option value="pipe">Pipe ( | )</option>
+                <option value="dot">Bullet ( • )</option>
+                <option value="tab">Tab Space</option>
+                <option value="none">No Separator</option>
+                <option value="custom">Custom Separator...</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="chip-row" style="margin-bottom:14px;">
+            <button type="button" class="chip-btn" data-repeat-preset="10">10x</button>
+            <button type="button" class="chip-btn active" data-repeat-preset="25">25x</button>
+            <button type="button" class="chip-btn" data-repeat-preset="50">50x</button>
+            <button type="button" class="chip-btn" data-repeat-preset="100">100x</button>
+            <button type="button" class="chip-btn" data-repeat-preset="500">500x</button>
+            <button type="button" class="chip-btn" data-repeat-preset="1000">1,000x</button>
+            <button type="button" class="chip-btn" data-repeat-preset="5000">5,000x</button>
+            <button type="button" class="chip-btn" data-repeat-preset="10000">10,000x</button>
+          </div>
+
+          <div class="field-group" id="customSepWrap" style="display:none;">
+            <label class="field-label" for="repCustomSep">Custom Separator Text</label>
+            <input type="text" id="repCustomSep" class="input-3d" placeholder="e.g., --- or ⭐ or ; " />
+          </div>
+
+          <div class="grid-2" style="gap:12px;">
+            <div class="field-group">
+              <label class="field-label" for="repPrefix">Prefix (Before each)</label>
+              <input type="text" id="repPrefix" class="input-3d" placeholder="e.g., ➤ " />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="repSuffix">Suffix (After each)</label>
+              <input type="text" id="repSuffix" class="input-3d" placeholder="e.g.,  ✨" />
+            </div>
+          </div>
+
+          <div class="grid-2" style="gap:12px;">
+            <div class="field-group">
+              <label class="field-label" for="repTransform">Text Style / Unicode</label>
+              <select id="repTransform" class="select-3d">
+                <option value="none">Original Style</option>
+                <option value="upper">UPPERCASE</option>
+                <option value="lower">lowercase</option>
+                <option value="title">Title Case</option>
+                <option value="sentence">Sentence case</option>
+                <option value="sponge">sPoNgEbOb CaSe</option>
+                <option value="bold">𝐁𝐨𝐥𝐝 𝐔𝐧𝐢𝐜𝐨𝐝𝐞</option>
+                <option value="italic">𝐼𝑡𝑎𝑙𝑖𝑐 𝑈𝑛𝑖𝑐𝑜𝑑𝐞</option>
+                <option value="script">𝒞𝓊𝓇𝓈𝒾𝓋𝑒 𝒮𝒸𝓇𝒾𝓅𝓉</option>
+                <option value="fraktur">𝕲𝖔𝖙𝖍𝖎𝖈 𝕱𝖗𝖆𝖐𝖙𝖚𝖗</option>
+                <option value="smallCaps">sᴍᴀʟʟ ᴄᴀᴘs</option>
+                <option value="bubble">Ⓑⓤⓑⓑⓛⓔ Ⓣⓔⓧⓣ</option>
+                <option value="upsideDown">uʍop ǝpᴉsd∩</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="repNumbering">Auto Numbering</label>
+              <select id="repNumbering" class="select-3d">
+                <option value="none">No Numbers</option>
+                <option value="dot">1. 2. 3.</option>
+                <option value="paren">1) 2) 3)</option>
+                <option value="bracket">[1] [2] [3]</option>
+                <option value="pad">01. 02. 03.</option>
+                <option value="pad3">001. 002. 003.</option>
+                <option value="arrow">1 ➜ 2 ➜ 3 ➜</option>
+                <option value="roman">I. II. III.</option>
+                <option value="hash">#1 #2 #3</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="toggle-grid">
+            <label class="toggle-card">
+              <span>Live Auto-Repeat (≤2.5K)</span>
+              <input type="checkbox" id="chkAutoUpdate" checked />
+            </label>
+            <label class="toggle-card">
+              <span>Random Mix (A / B)</span>
+              <input type="checkbox" id="chkRandomMix" />
+            </label>
+            <label class="toggle-card">
+              <span>Reverse Characters</span>
+              <input type="checkbox" id="chkReverseEach" />
+            </label>
+            <label class="toggle-card">
+              <span>Shuffle Words</span>
+              <input type="checkbox" id="chkShuffleWords" />
+            </label>
+            <label class="toggle-card">
+              <span>Trim Input Spaces</span>
+              <input type="checkbox" id="chkTrimInput" />
+            </label>
+          </div>
+
+          <button type="button" id="btnGenerate" class="btn-3d btn-3d-primary" style="width:100%;">
+            ⚡ Repeat Text Now
+          </button>
+        </div>
+
+        <!-- Output & Export -->
+        <div class="card-3d accent-cyan" style="display:flex;flex-direction:column;">
+          <span class="status-pill-top">Step 2 • Copy, Split & Share</span>
+
+          <div class="field-group" style="flex:1;display:flex;flex-direction:column;">
+            <label class="field-label" for="repOutput">
+              <span>Generated Output Preview</span>
+              <span style="font-size:0.74rem;color:var(--text-muted);">Editable Box</span>
+            </label>
+            <textarea id="repOutput" class="textarea-3d output-box" style="flex:1;" placeholder="Your repeated text will appear here instantaneously..."></textarea>
+            <div class="chunk-bar" id="waChunkBar">
+              <span id="waChunkInfo"></span>
+              <div id="waChunkBtns" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="gap:10px;margin-top:8px;">
+            <button type="button" id="btnCopyOut" class="btn-3d btn-3d-emerald">📋 Copy Result</button>
+            <button type="button" id="btnDownloadTxt" class="btn-3d btn-3d-soft">💾 Save .TXT</button>
+            <button type="button" id="btnDownloadCsv" class="btn-3d btn-3d-soft">📊 Export .CSV</button>
+            <button type="button" id="btnShareWA" class="btn-3d btn-3d-cyan">💬 WhatsApp</button>
+          </div>
+          <div class="grid-2" style="gap:10px;margin-top:10px;">
+            <button type="button" id="btnShareTG" class="btn-3d btn-3d-soft">✈️ Telegram</button>
+            <button type="button" id="btnShareNative" class="btn-3d btn-3d-soft">📤 More Share</button>
+          </div>
+
+          <div style="margin-top:18px;">
+            <div class="field-label"><span>Recent Repeat History (Private Local Browser)</span></div>
+            <div id="historyList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D Feature Modules Showcase -->
+      <div style="margin-top:28px;">
+        <h2 style="font-size:1.3rem;font-weight:800;margin-bottom:14px;">All-In-One Textrofy Utility Modules</h2>
+
+        <div class="feature-card-row violet-edge">
+          <div class="ring-badge ring-badge-lg ring-badge-violet">
+            <div class="ring-badge-inner" style="font-size:1.65rem;">✨</div>
+          </div>
+          <div class="feature-card-body">
+            <h3>Stylish Unicode Font Studio (20+ Real Fonts)</h3>
+            <p>Convert names or bios into 𝐁𝐨𝐥𝐝, 𝕲𝖔𝖙𝖍𝖎𝖈, 𝒞𝓊𝓇𝓈𝒾𝓋𝑒, Bubble ⓣⓔⓧⓣ, Upside Down, and Royal Frames—then send them directly into the Repeater.</p>
+            <button class="btn-3d btn-3d-primary btn-3d-sm" onclick="switchTab('tab-fancy')">Open Font Studio →</button>
+          </div>
+        </div>
+
+        <div class="feature-card-row cyan-edge">
+          <div class="ring-badge ring-badge-lg ring-badge-cyan">
+            <div class="ring-badge-inner" style="font-size:1.65rem;">👻</div>
+          </div>
+          <div class="feature-card-body">
+            <h3>Blank Messages, Emoji Art, Find/Replace & Text Cleaner</h3>
+            <p>Send invisible WhatsApp messages, build emoji diamonds & borders, remove duplicates, sort lines A–Z/Z–A, and create Zalgo glitch text.</p>
+            <button class="btn-3d btn-3d-cyan btn-3d-sm" onclick="switchTab('tab-tools')">Open Lab Tools →</button>
+          </div>
+        </div>
+
+        <div class="feature-card-row emerald-edge">
+          <div class="ring-badge ring-badge-lg ring-badge-emerald">
+            <div class="ring-badge-inner" style="font-size:1.65rem;">📘</div>
+          </div>
+          <div class="feature-card-body">
+            <h3>Complete Tutorials, Developer Tips & Messaging Etiquette</h3>
+            <p>Master dynamic <code>{n}</code> &amp; <code>{emoji}</code> tags, CSV/TXT exports, QA test dataset generation, and safe social messaging guidelines.</p>
+            <button class="btn-3d btn-3d-emerald btn-3d-sm" onclick="switchTab('tab-guide')">Read Guide →</button>
+          </div>
+        </div>
+
+        <div class="feature-card-row amber-edge">
+          <div class="ring-badge ring-badge-lg ring-badge-amber">
+            <div class="ring-badge-inner" style="font-size:1.65rem;">✉️</div>
+          </div>
+          <div class="feature-card-body">
+            <h3>Direct Support & Feature Requests (Jeetu Maurya)</h3>
+            <p>Need help or want a custom tool added to Textrofy? Send a pre-formatted email directly from your mail app.</p>
+            <button class="btn-3d btn-3d-soft btn-3d-sm" onclick="switchTab('tab-contact')">Contact Support →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rich Editorial Content for Search & AdSense -->
+      <article class="card-3d seo-article">
+        <span class="status-pill-top">Complete Product Overview</span>
+        <h2>What Is Textrofy Text Repeater and How Does It Work?</h2>
+        <p><strong>Textrofy Text Repeater</strong> is a modern, privacy-first text multiplication and formatting platform created by <strong>Jeetu Maurya</strong>. Unlike basic text repeater tools that simply duplicate one static phrase, Textrofy delivers dynamic iteration counters (<code>{n}</code>, <code>{N}</code>, <code>{az}</code>), cycling emoji tags (<code>{emoji}</code>), live date/time tokens, alternating or random dual-text mixing, Unicode typography conversion, and automatic 60,000-character message chunking for WhatsApp.</p>
+
+        <h3>Why Professionals, Creators & Everyday Users Choose Textrofy</h3>
+        <ul>
+          <li><strong>High-Speed Client-Side Engine:</strong> Generate up to 50,000 text repetitions directly inside browser memory with real-time character, word, line, and byte metrics.</li>
+          <li><strong>Dynamic Template Variables:</strong> Insert <code>{n}</code> or <code>{az}</code> inside your text to automatically generate numbered checklists, habit trackers, or sequential QA fixtures.</li>
+          <li><strong>Dual-Text Alternating & Random Mixer:</strong> Enter a second phrase in Text B to alternate lines cleanly or mix both phrases randomly.</li>
+          <li><strong>TXT & CSV Export Support:</strong> Save huge repeated lists as plain <code>.TXT</code> documents or structured <code>.CSV</code> spreadsheets in one tap.</li>
+          <li><strong>Zero Server Data Collection:</strong> Your text never leaves your device. Everything runs locally via clean JavaScript without storing your inputs on external servers.</li>
+        </ul>
+
+        <h3>Practical Everyday & Technical Applications</h3>
+        <p>Social media managers use Textrofy to build structured Telegram announcements and aesthetic Instagram captions. Software QA engineers rely on the 10,000x repeater, CSV exporter, and Find/Replace cleaner to test form validation boundaries, database character limits, and UI wrapping behavior. Meanwhile, everyday users enjoy sending playful birthday wishes, emoji diamonds, and invisible surprise messages to friends.</p>
+
+        <h3>Frequently Asked Questions (FAQ)</h3>
+        <details class="faq-item" open>
+          <summary>How do dynamic variables like {n} and {emoji} work? <span>+</span></summary>
+          <p>Simply include <code>{n}</code> anywhere in your input text (for example: <code>Task #{n} {emoji}</code>) and repeat it 10 times. Textrofy automatically replaces <code>{n}</code> with 1, 2, 3... up to 10, and cycles emojis on every line.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why does WhatsApp cut off very long repeated messages? <span>+</span></summary>
+          <p>WhatsApp enforces a limit of roughly 65,536 characters per message. Whenever your output exceeds 60,000 characters, Textrofy automatically generates a multi-part copy bar (Part 1, Part 2, etc.) so you can paste cleanly without truncation.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is Textrofy Text Repeater free to use on mobile and desktop? <span>+</span></summary>
+          <p>Yes, Textrofy is 100% free with no login required and adapts smoothly across Android, iOS, tablets, and desktop screens.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How can I reach the Textrofy team? <span>+</span></summary>
+          <p>Open the Contact tab below or visit <a href="/contact.html">our Contact page</a> to email <strong>textrofysupport@gmail.com</strong> directly.</p>
+        </details>
+      </article>
+    </section>
+
+    <!-- ================= TAB 2: STYLISH FONTS STUDIO ================= -->
+    <section id="tab-fancy" class="tab-panel">
+      <div class="hero-intro">
+        <div>
+          <h1><span>Stylish Unicode</span> Font Studio</h1>
+          <p class="hero-subtitle">Type any name, gaming tag, or bio below. Copy any style in 1 click or tap 🔁 to repeat it directly.</p>
+        </div>
+      </div>
+
+      <div class="card-3d accent-indigo" style="margin-bottom:20px;">
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label" for="fancyInput">Type Your Text / Name / Bio</label>
+          <input type="text" id="fancyInput" class="input-3d" value="Textrofy by Jeetu Maurya" placeholder="Enter your text..." />
+        </div>
+      </div>
+
+      <div class="card-3d">
+        <span class="status-pill-top">20+ Instant Unicode Fonts</span>
+        <div id="fancyResults"></div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: BLANK TEXT, EMOJI ART, ZALGO & CLEANER ================= -->
+    <section id="tab-tools" class="tab-panel">
+      <div class="hero-intro">
+        <div>
+          <h1><span>Blank Text</span>, Emoji Art & Cleaner Lab</h1>
+          <p class="hero-subtitle">Generate invisible WhatsApp messages, emoji shapes & borders, Zalgo glitch text, and clean or analyze messy text.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Invisible Blank Text -->
+        <div class="card-3d accent-cyan">
+          <span class="status-pill-top">Invisible Character Tool</span>
+          <h3 style="margin-bottom:10px;">👻 Blank / Empty Message Generator</h3>
+          <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:12px;">Normal spaces are blocked by chat apps. Use invisible Unicode characters instead.</p>
+          <div class="grid-2" style="gap:10px;">
+            <div class="field-group">
+              <label class="field-label" for="blankCount">Count</label>
+              <input type="number" id="blankCount" class="input-3d" value="10" min="1" max="3000" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="blankMode">Type</label>
+              <select id="blankMode" class="select-3d">
+                <option value="hangul">WhatsApp Blank (U+3164)</option>
+                <option value="newline">Multi-Line Blank</option>
+                <option value="zwsp">Zero-Width Space</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" id="btnGenBlank" class="btn-3d btn-3d-cyan" style="width:100%;margin-bottom:12px;">Generate & Copy Blank Text</button>
+          <textarea id="blankOutput" class="textarea-3d" style="min-height:74px;" placeholder="Invisible output appears here..."></textarea>
+        </div>
+
+        <!-- Emoji Pattern Studio -->
+        <div class="card-3d accent-emerald">
+          <span class="status-pill-top">Visual Pattern Maker</span>
+          <h3 style="margin-bottom:10px;">🌊 Emoji Wave, Diamond & Frame</h3>
+          <div class="grid-3" style="gap:10px;">
+            <div class="field-group">
+              <label class="field-label" for="waveEmojiInput">Emoji</label>
+              <input type="text" id="waveEmojiInput" class="input-3d" value="🔥" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="waveSizeInput">Size</label>
+              <input type="number" id="waveSizeInput" class="input-3d" value="5" min="2" max="20" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="waveStyleSelect">Shape</label>
+              <select id="waveStyleSelect" class="select-3d">
+                <option value="wave">Wave Pyramid</option>
+                <option value="diamond">Diamond</option>
+                <option value="stairs">Stairs</option>
+                <option value="border">Hollow Frame</option>
+                <option value="grid">Square Grid</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;margin-bottom:12px;">
+            <button type="button" id="btnGenWave" class="btn-3d btn-3d-emerald" style="flex:1;">Build Pattern</button>
+            <button type="button" class="btn-3d btn-3d-soft" onclick="copyToClipboard(document.getElementById('waveOutput').value,'Pattern copied!')">Copy</button>
+          </div>
+          <textarea id="waveOutput" class="textarea-3d" style="min-height:110px;" placeholder="Emoji pattern preview..."></textarea>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:20px;">
+        <!-- Zalgo Glitch -->
+        <div class="card-3d accent-coral">
+          <span class="status-pill-top">Zalgo Effect</span>
+          <h3 style="margin-bottom:10px;">⚡ Crazy Glitch / Zalgo Text</h3>
+          <div class="grid-2" style="gap:12px;">
+            <div class="field-group">
+              <label class="field-label" for="zalgoInput">Input Text</label>
+              <input type="text" id="zalgoInput" class="input-3d" value="Textrofy Glitch" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="zalgoIntensity">Intensity</label>
+              <select id="zalgoIntensity" class="select-3d">
+                <option value="1">Mild</option>
+                <option value="3" selected>Medium</option>
+                <option value="6">Extreme</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;margin-bottom:12px;">
+            <button type="button" id="btnGenZalgo" class="btn-3d btn-3d-coral" style="flex:1;">Generate Glitch</button>
+            <button type="button" class="btn-3d btn-3d-soft" onclick="copyToClipboard(document.getElementById('zalgoOutput').value,'Glitch text copied!')">Copy</button>
+          </div>
+          <textarea id="zalgoOutput" class="textarea-3d" style="min-height:95px;" placeholder="Glitched text appears here..."></textarea>
+        </div>
+
+        <!-- Text Cleaner, Sorter & Find/Replace -->
+        <div class="card-3d accent-violet">
+          <span class="status-pill-top">Cleaner & Analyzer</span>
+          <h3 style="margin-bottom:6px;">🧹 Text Cleaner, Sorter & Find/Replace</h3>
+          <div id="cleanerStats" style="font-size:0.78rem;color:var(--text-muted);margin-bottom:8px;font-weight:700;"></div>
+          <textarea id="cleanerTextBox" class="textarea-3d" style="min-height:110px;margin-bottom:10px;" placeholder="Paste multi-line text here to clean, sort, or find & replace..."></textarea>
+          <div class="grid-2" style="gap:8px;margin-bottom:10px;">
+            <input type="text" id="findWordInput" class="input-3d" placeholder="Find word..." />
+            <input type="text" id="replaceWordInput" class="input-3d" placeholder="Replace with..." />
+          </div>
+          <div class="chip-row">
+            <button type="button" class="btn-3d btn-3d-primary btn-3d-sm" onclick="runTextCleaner('replace')">Find & Replace</button>
+            <button type="button" class="btn-3d btn-3d-cyan btn-3d-sm" onclick="runTextCleaner('dedupe')">Remove Duplicates</button>
+            <button type="button" class="btn-3d btn-3d-emerald btn-3d-sm" onclick="runTextCleaner('empty')">Remove Empty</button>
+            <button type="button" class="btn-3d btn-3d-soft btn-3d-sm" onclick="runTextCleaner('spaces')">Trim Spaces</button>
+            <button type="button" class="btn-3d btn-3d-soft btn-3d-sm" onclick="runTextCleaner('sortaz')">Sort A → Z</button>
+            <button type="button" class="btn-3d btn-3d-soft btn-3d-sm" onclick="runTextCleaner('sortza')">Sort Z → A</button>
+            <button type="button" class="btn-3d btn-3d-soft btn-3d-sm" onclick="runTextCleaner('revlines')">Reverse Lines</button>
+            <button type="button" class="btn-3d btn-3d-soft btn-3d-sm" onclick="copyToClipboard(document.getElementById('cleanerTextBox').value,'Cleaned text copied!')">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 4: GUIDE ================= -->
+    <section id="tab-guide" class="tab-panel">
+      <div class="hero-intro">
+        <div>
+          <h1><span>How to Master</span> Textrofy Repeater</h1>
+          <p class="hero-subtitle">Step-by-step tutorials, variable shortcuts, and responsible messaging tips.</p>
+        </div>
+        <a href="/guide.html" class="btn-3d btn-3d-primary">Open Full Guide Page →</a>
+      </div>
+
+      <div class="card-3d seo-article">
+        <h2>Quick-Start Guide</h2>
+        <ol>
+          <li><strong>Type Your Message:</strong> Enter text, emojis, or smart tags like <code>{n}</code>, <code>{N}</code>, <code>{az}</code>, <code>{emoji}</code>, <code>{date}</code>, and <code>{time}</code>.</li>
+          <li><strong>Optional Dual-Text Mixer:</strong> Add a second line in Text B to alternate or randomly mix two messages.</li>
+          <li><strong>Customize Formatting:</strong> Choose separators, auto-numbering (including Roman numerals), prefixes, suffixes, or Unicode styles.</li>
+          <li><strong>Export Safely:</strong> Copy in 1 tap, download as <code>.TXT</code> or <code>.CSV</code>, or use the WhatsApp 60K Part Splitter for extra-long outputs.</li>
+        </ol>
+        <h3>Responsible Messaging Note</h3>
+        <p>Textrofy is crafted for creative celebrations, productivity checklists, and developer QA testing. Please avoid spamming strangers or violating messaging app policies.</p>
+      </div>
+    </section>
+
+    <!-- ================= TAB 5: CONTACT ================= -->
+    <section id="tab-contact" class="tab-panel">
+      <div class="hero-intro">
+        <div>
+          <h1><span>Contact</span> & Support</h1>
+          <p class="hero-subtitle">Select a topic or write your own custom subject. Submitting opens your Email app directly for <strong>textrofysupport@gmail.com</strong>.</p>
+        </div>
+      </div>
+
+      <div class="card-3d accent-indigo">
+        <span class="status-pill-top">Direct Email App Launcher</span>
+        <form id="textrofyContactForm">
+          <div class="grid-2" style="gap:14px;">
+            <div class="field-group">
+              <label class="field-label" for="contactName">Your Full Name *</label>
+              <input type="text" id="contactName" class="input-3d" required placeholder="e.g., Rahul Sharma" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="contactEmail">Your Email Address (Optional)</label>
+              <input type="email" id="contactEmail" class="input-3d" placeholder="e.g., you@example.com" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="contactSubjectSelect">Select Subject / Topic *</label>
+            <select id="contactSubjectSelect" class="select-3d">
+              <option value="General Support">General Support & Help</option>
+              <option value="Feature Request">New Feature Suggestion</option>
+              <option value="Bug Report">Bug / Technical Issue Report</option>
+              <option value="Business & Advertising">Business / Advertising Inquiry</option>
+              <option value="Copyright / DMCA">Copyright / DMCA Notice</option>
+              <option value="Custom">Other (Write Custom Subject)</option>
+            </select>
+          </div>
+
+          <div class="field-group" id="customSubjectWrap" style="display:none;">
+            <label class="field-label" for="contactCustomSubject">Write Custom Subject</label>
+            <input type="text" id="contactCustomSubject" class="input-3d" placeholder="Enter your custom subject..." />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="contactMessage">Your Message *</label>
+            <textarea id="contactMessage" class="textarea-3d" required placeholder="Write your message details here..."></textarea>
+          </div>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button type="submit" class="btn-3d btn-3d-primary">✉️ Open Email App & Send</button>
+            <button type="button" class="btn-3d btn-3d-soft" onclick="copyToClipboard('textrofysupport@gmail.com','Support email copied!')">📋 Copy: textrofysupport@gmail.com</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer With All Essential Pages -->
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+            <img src="/favicon.svg" alt="Textrofy Icon" width="36" height="36" />
+            <strong style="font-size:1.15rem;">Textrofy Text Repeater</strong>
+          </div>
+          <p style="font-size:0.88rem;color:var(--text-secondary);">
+            A next-generation, privacy-first 3D text repeater, Unicode font generator, and text utility suite created by <strong>Jeetu Maurya</strong>.
+          </p>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin-top:8px;">
+            Support: <a href="mailto:textrofysupport@gmail.com">textrofysupport@gmail.com</a>
+          </p>
+        </div>
+
+        <div>
+          <h4 style="margin-bottom:10px;font-size:0.95rem;">Tools & Resources</h4>
+          <ul class="footer-links">
+            <li><a href="/">Text Repeater Home</a></li>
+            <li><a href="/#fancy" onclick="switchTab('tab-fancy')">Stylish Font Studio</a></li>
+            <li><a href="/#blank" onclick="switchTab('tab-tools')">Blank Text & Cleaners</a></li>
+            <li><a href="/guide.html">Complete User Guide</a></li>
+            <li><a href="/sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="margin-bottom:10px;font-size:0.95rem;">Company & Legal</h4>
+          <ul class="footer-links">
+            <li><a href="/about.html">About Textrofy & Creator</a></li>
+            <li><a href="/contact.html">Contact & Support</a></li>
+            <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="/terms.html">Terms & Conditions</a></li>
+            <li><a href="/disclaimer.html">Disclaimer</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Textrofy. Created by Jeetu Maurya. All rights reserved.</span>
+        <span>https://text-repeater.textrofy.online</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Floating 3D Bottom App Dock -->
+  <nav class="bottom-dock-wrap" aria-label="Main Tool Navigation">
+    <div class="bottom-dock">
+      <button class="dock-item active" data-tab-target="tab-repeater">
+        <span class="dock-icon-box">🔁</span>
+        <span>Repeater</span>
+      </button>
+      <button class="dock-item" data-tab-target="tab-fancy">
+        <span class="dock-icon-box">✨</span>
+        <span>Fonts</span>
+      </button>
+      <button class="dock-item" data-tab-target="tab-tools">
+        <span class="dock-icon-box">👻</span>
+        <span>Lab</span>
+      </button>
+      <button class="dock-item" data-tab-target="tab-guide">
+        <span class="dock-icon-box">📘</span>
+        <span>Guide</span>
+      </button>
+      <button class="dock-item" data-tab-target="tab-contact">
+        <span class="dock-icon-box">✉️</span>
+        <span>Contact</span>
+      </button>
+    </div>
+  </nav>
+
+  <script src="/app.js"></script>
+</body>
+</html>
